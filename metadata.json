@@ -1,0 +1,6 @@
+{
+  "name": "ROBOCORE",
+  "description": "ROBOCORE V1+ Mobile Robot Intelligence, Display Control, Vision-Language-Action & Hardware Integration System",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

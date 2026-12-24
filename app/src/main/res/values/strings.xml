@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ROBOCORE</string>
+    <string name="accessibility_service_description">Lets ROBOCORE read screen labels (excluding password and OTP fields) and perform hands-free voice taps, scrolling, typing, and navigation.</string>
+    <string name="handsfree_channel_name">ROBOCORE Always-On Voice</string>
+</resources>

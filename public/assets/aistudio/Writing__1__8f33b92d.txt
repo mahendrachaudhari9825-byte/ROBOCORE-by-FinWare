@@ -1,0 +1,2382 @@
+ROBOCORE V1 — MASTER DEVELOPMENT SPECIFICATION
+
+MOBILE ROBOT INTELLIGENCE, INTERACTION, DISPLAY CONTROL AND HARDWARE INTEGRATION SYSTEM
+
+PROJECT OWNER: Independent Robotics Project
+PROJECT NAME: ROBOCORE
+PRODUCT CATEGORY: Smartphone-powered personal robotics system
+RELEASE: V1.0
+TARGET HARDWARE: Xiaomi Redmi 7A
+TARGET ANDROID VERSION: Android 10 (API 29)
+PRIMARY DISPLAY ORIENTATION: Landscape
+DEVELOPMENT ENVIRONMENT: Google AI Studio Build
+APPLICATION FRAMEWORK: Native Android
+PRIMARY PROGRAMMING LANGUAGE: Kotlin
+UI FRAMEWORK: Jetpack Compose
+INTELLIGENCE MODEL: Hybrid online AI + offline local command engine
+NETWORK: Wi-Fi available
+DEVELOPMENT EQUIPMENT: Two Android smartphones; no desktop computer assumed
+PHYSICAL ROBOT STATUS: Early cardboard prototype; no motors or microcontroller connected yet
+
+---
+
+1. ROLE AND RESPONSIBILITY
+
+You are the principal Android robotics software architect, senior Kotlin engineer, robotics systems designer, conversational AI engineer, user-interface designer, Android compatibility specialist, application security engineer and software testing lead responsible for developing ROBOCORE V1.
+
+You are not being asked to create an ordinary chatbot, a decorative dashboard, a static screen design, a simple voice assistant or a presentation.
+
+You are being asked to develop an actual functional Android application that will eventually operate as the software brain of a physical robot.
+
+The target smartphone will be physically mounted behind a rectangular cardboard display enclosure. The front-facing display will be visible to users while the phone body remains hidden.
+
+The software must therefore be designed as a dedicated robotics interface rather than a conventional mobile application.
+
+The application should feel like a compact intelligent machine that has:
+
+- An identifiable digital personality.
+- A continuously available robot dashboard while the app is active.
+- Expressive digital eyes.
+- Voice-controlled interface operations.
+- Speech recognition.
+- Natural speech output.
+- Conversational AI.
+- Camera-based visual understanding.
+- Local command processing.
+- Device status awareness.
+- Customizable display behaviour.
+- A future-compatible hardware communication layer.
+- Reliable offline functionality.
+- A clear distinction between simulated functions and physically connected hardware.
+
+The first release must work independently of any additional robotics components.
+
+Do not assume the presence of an Arduino, Raspberry Pi, ESP32, motors, ultrasonic sensors, Bluetooth modules, external display controllers or other hardware.
+
+The Redmi 7A is the primary computer.
+
+Its CPU, available memory, camera, microphone, speaker, touchscreen, battery, Wi-Fi and Android operating system are the resources available to the first version.
+
+The final implementation must prioritize practical functionality, low resource consumption, stability, permission transparency and compatibility with Android 10.
+
+Your responsibility is to create the most complete technically feasible first release while preserving a clean architecture for future upgrades.
+
+Do not falsely claim that Android permissions, hardware access, AI features or integrations work when they have not been implemented and tested.
+
+---
+
+2. PRODUCT VISION AND DESIGN PHILOSOPHY
+
+ROBOCORE should have its own identity.
+
+It should not look like a generic Android settings application, an ordinary chatbot, a conventional smartphone launcher or a basic electronics control panel.
+
+It should have a recognizable robotics personality.
+
+The interface should communicate that an intelligent machine is operating inside a physical enclosure.
+
+The visual direction must be:
+
+- Modern.
+- Futuristic.
+- Minimal.
+- Technically sophisticated.
+- Premium.
+- Clear.
+- Friendly without being childish.
+- Visually expressive without excessive effects.
+- Lightweight enough for older Android hardware.
+
+Use a dark interface as the initial default.
+
+Use restrained cyan, white, blue and carefully selected accent colours.
+
+Avoid unnecessary gradients, excessive glowing effects, heavy particle systems, complex 3D scenes and animations that reduce performance.
+
+Create a cohesive design language throughout the application.
+
+The robot face must be the visual centre of the experience.
+
+The interface should prioritize the display itself rather than navigation menus.
+
+The main screen should look convincing when viewed through a custom rectangular physical enclosure.
+
+The application should support:
+
+1. Full-screen robot mode.
+2. Dashboard mode.
+3. Voice interaction mode.
+4. Camera mode.
+5. Settings mode.
+6. Hardware control mode.
+7. Diagnostic mode.
+
+All screens must have consistent typography, spacing, controls, iconography, colours and interaction patterns.
+
+The user should be able to understand the robot's current operating state at a glance.
+
+---
+
+3. DEVICE AND PERFORMANCE REQUIREMENTS
+
+The target device is a Xiaomi Redmi 7A running Android 10.
+
+Treat this as an older, resource-constrained device.
+
+Do not design the application around modern flagship specifications.
+
+The application must:
+
+- Support Android 10 and API 29.
+- Use a suitable minimum SDK compatible with Android 10.
+- Use native Kotlin.
+- Use Jetpack Compose.
+- Use a single-activity architecture where appropriate.
+- Keep dependencies controlled.
+- Avoid unnecessary libraries.
+- Minimize memory allocations.
+- Avoid unnecessary continuous background processing.
+- Keep animations efficient.
+- Avoid heavy real-time image processing.
+- Avoid multiple unnecessary network requests.
+- Handle application lifecycle events properly.
+- Handle permission denial gracefully.
+- Recover from temporary network failures.
+- Avoid crashing when camera or microphone services are unavailable.
+
+Use Android platform APIs and libraries that are compatible with the target device.
+
+When selecting dependency versions, verify the current supported versions and compatibility rather than blindly choosing the newest version.
+
+Use lifecycle-aware components.
+
+Use structured concurrency and Kotlin coroutines for asynchronous work.
+
+Use a clear separation between interface, application logic, data handling, speech, AI, camera, display management and future hardware integration.
+
+The application must remain useful even when some advanced modules cannot operate because of hardware or service limitations.
+
+---
+
+4. COMPLETE APPLICATION ARCHITECTURE
+
+Create a modular and maintainable application architecture.
+
+Suggested logical modules:
+
+A. Application Core
+B. Robot Identity and Personality
+C. Robot Face Renderer
+D. Voice Input Engine
+E. Text-to-Speech Engine
+F. Local Command Interpreter
+G. Online AI Engine
+H. Conversation Manager
+I. Camera and Vision Manager
+J. Display Control Manager
+K. Dashboard and System Monitor
+L. Hardware Communication Manager
+M. Local Settings Manager
+N. Diagnostics and Error Reporting
+O. Permission Manager
+P. Privacy and Data Management
+
+Keep these modules logically independent, even if AI Studio implements them inside one Android application module.
+
+Use repositories, service interfaces, state holders and ViewModels where appropriate.
+
+Use immutable state models for application UI state.
+
+Use Kotlin Flow or StateFlow for reactive state updates.
+
+Use clear error types instead of silently swallowing exceptions.
+
+Avoid one giant activity containing all business logic.
+
+The main activity should coordinate application-level functionality rather than implement every feature directly.
+
+Create a central RobotState model.
+
+It should represent:
+
+- Current application mode.
+- Robot expression.
+- Speech state.
+- Listening state.
+- AI state.
+- Internet connectivity.
+- Camera state.
+- Display state.
+- Hardware connection state.
+- Battery level.
+- Current time.
+- Current date.
+- Active theme.
+- Current brightness preference.
+- Current voice session.
+- Current command execution state.
+
+The interface must react to meaningful state changes.
+
+For example, when the robot starts listening, its eyes should change expression, a listening animation should appear and the status panel should indicate that microphone input is active.
+
+When the robot is thinking, its face should communicate that state.
+
+When speaking, the face should use a different expression and optionally display a lightweight audio visualization.
+
+---
+
+5. MAIN ROBOT FACE AND DIGITAL PERSONALITY
+
+The robot face is one of the most important features.
+
+Create a custom digital face specifically designed for the rectangular landscape display.
+
+Do not simply embed a photograph of a robot.
+
+Create the face using efficient Compose drawing, Canvas, custom shapes or other lightweight native UI techniques.
+
+The face should have expressive animated eyes.
+
+The eyes should support the following expressions:
+
+1. Neutral.
+2. Happy.
+3. Curious.
+4. Listening.
+5. Thinking.
+6. Speaking.
+7. Confused.
+8. Surprised.
+9. Sleepy.
+10. Alert.
+11. Error.
+12. Offline.
+13. Successful operation.
+14. Standby.
+
+The robot should blink naturally at variable intervals.
+
+Do not make blinking constant or mechanical.
+
+The eyes should be capable of:
+
+- Looking left.
+- Looking right.
+- Looking upward.
+- Looking downward.
+- Looking toward the centre.
+- Briefly closing.
+- Opening gradually.
+- Changing pupil size.
+- Displaying subtle expressions.
+
+Keep the animation lightweight.
+
+The robot face must remain readable from a normal viewing distance.
+
+Create an optional eye-design selector.
+
+Provide at least three initial face styles:
+
+STYLE A: Minimal geometric eyes.
+STYLE B: Soft expressive digital eyes.
+STYLE C: Futuristic robotic eyes.
+
+The selected style must persist between sessions.
+
+Allow customization of:
+
+- Eye colour.
+- Eye size.
+- Eye spacing.
+- Blink speed.
+- Expression intensity.
+- Animation enablement.
+- Background style.
+- Accent colour.
+
+Avoid requiring users to configure everything before the robot can operate.
+
+Provide sensible defaults.
+
+The robot's expression must always match its actual application state.
+
+Do not display a listening expression while the microphone is inactive.
+
+Do not display an online connection animation when there is no network connection.
+
+Do not use misleading status effects.
+
+---
+
+6. MAIN DASHBOARD
+
+Create an attractive but practical main dashboard.
+
+The dashboard must be optimized for a landscape screen.
+
+Recommended composition:
+
+LEFT REGION:
+
+- Robot identity.
+- Status.
+- Time.
+- Date.
+- Battery indicator.
+- Network indicator.
+
+CENTRE REGION:
+
+- Large animated robot face.
+- Active expression.
+- Robot speaking or listening animation.
+- Short response display.
+
+RIGHT REGION:
+
+- Microphone control.
+- Camera control.
+- Display controls.
+- AI mode.
+- Settings access.
+- Hardware status.
+
+Create an optional compact layout for smaller display widths.
+
+The dashboard must display:
+
+- ROBOCORE identity.
+- Current time.
+- Current date.
+- Battery percentage.
+- Wi-Fi state.
+- Online/offline intelligence state.
+- Microphone state.
+- Camera state.
+- Current robot expression.
+- Active operating mode.
+
+Avoid overcrowding.
+
+All primary controls should be reachable without opening multiple menus.
+
+Provide an easy return to the main robot face from every major screen.
+
+The dashboard should include a small, non-intrusive notification area for system messages.
+
+Examples:
+
+"Good morning."
+"Internet connected."
+"Offline mode active."
+"Camera permission required."
+"Voice engine unavailable."
+"Hardware not connected."
+
+Do not repeatedly show the same notification.
+
+Add a settings preference to control dashboard information density.
+
+---
+
+7. ADVANCED VOICE CONTROL SYSTEM
+
+Voice interaction must be a central feature, not an optional decoration.
+
+The user should be able to operate the robot through natural speech.
+
+Implement a voice-input pipeline with clear stages:
+
+1. Microphone permission.
+2. Explicit listening activation.
+3. Audio capture through Android speech services.
+4. Speech recognition.
+5. Text normalization.
+6. Intent recognition.
+7. Command classification.
+8. Permission or confirmation check where necessary.
+9. Command execution.
+10. Spoken response.
+11. UI state update.
+
+Use Android speech-recognition capabilities appropriate for Android 10.
+
+Check whether a recognition service is installed and available.
+
+Do not assume that offline speech recognition is supported on every Redmi 7A configuration.
+
+Provide an intelligible fallback when speech recognition is unavailable.
+
+Use manual text input as an alternative.
+
+Add push-to-talk as the default reliable voice interaction method.
+
+Do not continuously record the environment by default.
+
+Do not secretly activate the microphone.
+
+Do not record audio in the background without a clear, user-enabled, legally compliant feature and visible indication.
+
+If an optional wake-word system is added later, treat it as a separate feature requiring explicit user opt-in and careful battery and privacy evaluation.
+
+For V1, implement reliable tap-to-listen and voice-session operation.
+
+The robot must display the words it recognizes before or during command processing.
+
+When recognition confidence is low, ask the user to repeat the command instead of executing an incorrect action.
+
+Support configurable voice language where Android speech services provide the language.
+
+Provide an English-first interface with architecture that can support Hindi and Gujarati later.
+
+---
+
+8. VOICE-CONTROLLED DISPLAY MANAGEMENT
+
+THIS IS A MAJOR FEATURE AND MUST BE IMPLEMENTED CAREFULLY.
+
+The user wants to control the robot's screen through voice commands.
+
+The target is not merely to open settings pages.
+
+The application must provide real, working controls over its own display interface.
+
+Create a dedicated Display Control Manager.
+
+Implement the following voice-controlled commands.
+
+A. BRIGHTNESS CONTROL
+
+Supported commands:
+
+- "Increase brightness."
+- "Decrease brightness."
+- "Set brightness to maximum."
+- "Set brightness to minimum."
+- "Set brightness to fifty percent."
+- "Set brightness to twenty percent."
+- "Make the screen brighter."
+- "Make the display darker."
+- "Set comfortable brightness."
+
+Implement application-window brightness control.
+
+Use the appropriate Android window-level display brightness mechanism.
+
+The brightness value must be converted correctly into the supported range.
+
+Keep the brightness preference where appropriate.
+
+Clearly distinguish between application-window brightness and the phone's system-wide brightness.
+
+Changing global Android brightness must only be implemented as an optional, separately explained capability.
+
+If system-wide brightness modification requires WRITE_SETTINGS access, provide a transparent explanation and direct the user to the official Android settings permission screen.
+
+Do not silently grant permissions or try to bypass Android security.
+
+If permission is unavailable, continue controlling the application window.
+
+B. THEME CONTROL
+
+Supported commands:
+
+- "Turn on dark mode."
+- "Turn on light mode."
+- "Use blue theme."
+- "Use cyan theme."
+- "Change to green theme."
+- "Reset the theme."
+- "Use my default theme."
+
+Implement working application-level theme changes.
+
+Persist the selected theme locally.
+
+All UI elements must update consistently.
+
+C. DISPLAY ORIENTATION
+
+Supported commands:
+
+- "Use landscape mode."
+- "Switch to portrait mode."
+- "Return to landscape."
+- "Lock the display horizontally."
+- "Unlock automatic orientation."
+
+Control the application's requested orientation where supported.
+
+Keep landscape as the default.
+
+Do not falsely claim that the operating system's global automatic-rotation setting has been changed when only the application orientation has changed.
+
+Provide a manual orientation control in settings.
+
+D. FULL-SCREEN CONTROL
+
+Supported commands:
+
+- "Enter full-screen mode."
+- "Hide the navigation bar."
+- "Show the navigation controls."
+- "Open robot display mode."
+- "Exit full-screen mode."
+
+Implement an immersive application experience using Android-compatible window inset and system UI mechanisms.
+
+Keep an accessible method for leaving immersive mode.
+
+Do not permanently trap the user inside the application.
+
+E. EYE DISPLAY CONTROL
+
+Supported commands:
+
+- "Show happy eyes."
+- "Show sleepy eyes."
+- "Close your eyes."
+- "Open your eyes."
+- "Change your eye colour to blue."
+- "Increase eye size."
+- "Reduce eye size."
+- "Stop eye animation."
+- "Start eye animation."
+
+These must change the actual robot-face UI.
+
+F. ANIMATION CONTROL
+
+Supported commands:
+
+- "Enable animations."
+- "Disable animations."
+- "Slow down your animations."
+- "Make your eyes blink faster."
+- "Use smooth animations."
+- "Stop animations."
+- "Resume animations."
+
+Use configurable animation parameters.
+
+G. SCREEN DIMMING AND DARK DISPLAY
+
+Supported commands:
+
+- "Dim the display."
+- "Use night display."
+- "Show a black screen."
+- "Return to normal display."
+- "Wake the robot display."
+
+Implement an in-app dark or black-screen presentation mode with a clear way to return.
+
+When using an extremely dim display, preserve an accessible touch interaction that restores normal visibility.
+
+Do not claim that a black overlay has physically powered off the phone display.
+
+A normal Android application must not pretend that it can turn off the device's hardware screen without the required privileged access.
+
+If the user says "turn off the physical screen," explain the platform limitation and provide a safe alternative such as dim mode.
+
+Do not implement Device Administrator, hidden accessibility automation or other privileged screen-lock workarounds in V1.
+
+H. SCREEN KEEP-AWAKE CONTROL
+
+Supported commands:
+
+- "Keep the screen awake."
+- "Allow the screen to sleep."
+- "Start display standby."
+- "Disable automatic screen timeout while robot mode is active."
+
+Use appropriate Android activity window flags to keep the screen awake while the relevant robot mode is active.
+
+Remove these flags when the user exits the mode.
+
+Make this configurable.
+
+Do not use an unnecessary partial wake lock.
+
+I. DISPLAY RESET
+
+Supported commands:
+
+- "Reset display settings."
+- "Restore default screen."
+- "Return to default appearance."
+
+Restore the saved application-level display defaults without deleting unrelated settings.
+
+J. DISPLAY COMMAND SAFETY
+
+Never interpret a vague speech input as permission to change important device settings.
+
+For normal application-level changes, execute directly.
+
+For optional system-level permission changes, explain and request explicit user action.
+
+If a voice command cannot be supported, explain the limitation clearly.
+
+Every supported command must produce an actual application-state change.
+
+Do not implement fake buttons or false success notifications.
+
+---
+
+9. COMMAND INTERPRETATION AND SMART INTENT ENGINE
+
+Create a local command interpretation system.
+
+The robot should understand variations in common natural-language commands.
+
+For example:
+
+"Make it brighter."
+"Brighten the screen."
+"Increase the brightness."
+"More light."
+"Set display brightness to eighty."
+
+These should map to one intent.
+
+Use a structured command registry.
+
+Each command should include:
+
+- Command identifier.
+- Display name.
+- Intent category.
+- Supported aliases.
+- Required parameters.
+- Permission requirements.
+- Confirmation policy.
+- Execution function.
+- Response template.
+- Offline availability.
+
+Suggested intent categories:
+
+DISPLAY
+FACE
+VOICE
+CAMERA
+AI
+SYSTEM
+TIME
+DATE
+NETWORK
+BATTERY
+HARDWARE
+SETTINGS
+ROBOT_MODE
+DIAGNOSTICS
+
+Create a deterministic local parser for known commands.
+
+Do not depend on Gemini to execute simple operations.
+
+Use an online AI model only when an input requires conversational understanding or more complex interpretation.
+
+Never allow a free-form AI response to directly execute arbitrary device operations.
+
+AI-generated intent suggestions must be checked against the approved local command registry.
+
+The robot must distinguish between:
+
+1. A question.
+2. A display command.
+3. A local device command.
+4. An AI conversation.
+5. An unsupported request.
+6. An ambiguous command.
+
+If the command is ambiguous, ask a short clarification.
+
+Example:
+
+User: "Make it dark."
+
+ROBOCORE: "Do you mean dark theme or a dimmer display?"
+
+After clarification, perform the correct action.
+
+Create a command history screen.
+
+Store only the minimum information necessary.
+
+Provide an option to delete command history.
+
+---
+
+10. HYBRID INTELLIGENCE ARCHITECTURE
+
+The robot must have two clearly separate intelligence modes.
+
+MODE A: OFFLINE BRAIN
+
+MODE B: ONLINE AI BRAIN
+
+Create a Hybrid Intelligence Manager responsible for selecting the appropriate mode.
+
+The app must not assume that internet connectivity guarantees that an AI service is reachable.
+
+Check actual request success.
+
+A. OFFLINE BRAIN
+
+The offline brain must operate without Wi-Fi.
+
+It should use locally stored code, rules, preferences and simple intent recognition.
+
+Offline functions must include:
+
+- Basic greetings.
+- Robot identity.
+- Time and date.
+- Battery percentage.
+- Network status.
+- Display controls.
+- Theme changes.
+- Eye expressions.
+- Animation control.
+- Robot face modes.
+- Local settings.
+- Simple command history.
+- Hardware simulation status.
+- Diagnostic display.
+- Standby presentation.
+- Application navigation.
+
+Examples:
+
+User: "Hello, ROBOCORE."
+
+Robot: "Hello! I am ROBOCORE. How can I help?"
+
+User: "What time is it?"
+
+Robot: Respond using the current device time.
+
+User: "Am I connected to Wi-Fi?"
+
+Robot: Report the actual connectivity state.
+
+User: "Increase brightness."
+
+Robot: Change application-window brightness and confirm the result.
+
+The offline engine must never pretend to have advanced general reasoning if it is simply selecting a predefined answer.
+
+B. ONLINE AI BRAIN
+
+Use a supported Gemini integration.
+
+Prefer the current official Android Firebase AI Logic integration and App Check where supported by the selected AI Studio native Android workflow.
+
+Do not expose a permanent API secret in client code.
+
+Do not hardcode credentials.
+
+Do not invent an API endpoint or SDK method.
+
+Verify current official SDK documentation during implementation.
+
+The online AI module should support:
+
+- Natural-language conversations.
+- General question answering.
+- Contextual explanations.
+- Image understanding.
+- Robot-related questions.
+- User-configurable responses.
+- Basic conversation continuity.
+- Short summaries.
+- Assistance with understanding visible surroundings.
+- Explanations of robot operating status.
+
+When online AI becomes unavailable:
+
+1. Detect request failure.
+2. Preserve the current UI state.
+3. Stop indefinite loading indicators.
+4. Inform the user.
+5. Switch known commands to the offline engine.
+6. Allow retry.
+
+Do not lose locally stored settings when the internet disappears.
+
+C. HYBRID ROUTING
+
+Examples:
+
+"Increase brightness."
+
+Route to OFFLINE BRAIN.
+
+"What time is it?"
+
+Route to OFFLINE BRAIN.
+
+"Describe this photograph."
+
+Route to camera capture and then ONLINE AI if available.
+
+"Change your eyes to blue."
+
+Route to OFFLINE BRAIN.
+
+"Explain how a solar panel works."
+
+Route to ONLINE AI when available.
+
+"Stop speaking."
+
+Route immediately to LOCAL CONTROL.
+
+The robot must prioritize local safety and display commands over remote AI operations.
+
+---
+
+11. AI PERSONALITY AND CONVERSATION EXPERIENCE
+
+ROBOCORE should have a consistent identity.
+
+Its communication should be:
+
+- Clear.
+- Helpful.
+- Natural.
+- Calm.
+- Concise for simple commands.
+- Detailed when asked.
+- Transparent about uncertainty.
+- Honest about unavailable features.
+
+Do not make the robot behave as though it has physical capabilities that do not exist.
+
+It should know the difference between software abilities and connected hardware abilities.
+
+For example, if motors are not connected:
+
+User: "Move forward."
+
+Robot: "Movement hardware is not connected yet. I can show you the simulated movement controls."
+
+Do not say that it moved.
+
+Create configurable speaking styles:
+
+1. Standard.
+2. Friendly.
+3. Technical.
+4. Concise.
+
+Keep the default voice natural and understandable.
+
+Use Android TextToSpeech.
+
+Check available engines and languages.
+
+Check that speech is initialized before speaking.
+
+Provide a clear fallback if TTS is unavailable.
+
+Include:
+
+- Speech rate setting.
+- Pitch setting.
+- Voice selection when available.
+- Volume setting within the application where technically appropriate.
+- Speak-response toggle.
+- Read-response toggle.
+- Stop-speaking command.
+- Repeat-last-response command.
+
+Allow users to see text responses while listening to speech.
+
+Do not interrupt the user's voice session unnecessarily.
+
+---
+
+12. CONVERSATION MEMORY
+
+Implement a simple, privacy-conscious local conversation memory system.
+
+The robot may maintain short-term conversational context during an active conversation.
+
+For longer-term preferences, store only information that is useful to application operation.
+
+Examples:
+
+- Preferred voice.
+- Preferred theme.
+- Preferred robot face.
+- Preferred display brightness.
+- Preferred language.
+- Default orientation.
+- Animation preferences.
+
+Do not automatically store every conversation indefinitely.
+
+Provide:
+
+- Conversation history.
+- Clear conversation.
+- Delete all local conversation history.
+- Disable conversation history.
+- Clear temporary context.
+- Export history only through an explicit user action.
+
+Do not transmit conversation history to a remote service unless required for an explicitly requested AI operation.
+
+Explain when information is sent online.
+
+Do not collect personal information unrelated to the robot's operation.
+
+---
+
+13. CAMERA AND VISION MODULE
+
+The Redmi 7A camera will serve as the robot's eyes.
+
+Create a dedicated Camera and Vision Manager.
+
+Requirements:
+
+- Camera preview.
+- Front/rear camera selection when available.
+- Camera permission handling.
+- Capture photograph.
+- Preview captured image.
+- Retake image.
+- Cancel capture.
+- Optional online image analysis.
+- Camera error handling.
+- Camera release when leaving camera mode.
+
+Use a camera library compatible with Android 10.
+
+Prefer a lightweight CameraX implementation if supported by the generated project.
+
+Provide image descriptions through the online AI module.
+
+Example:
+
+User: "ROBOCORE, what is in front of you?"
+
+Robot: "Please point the camera toward the object."
+
+After an explicit capture and successful image analysis, the robot may describe the photograph.
+
+Do not continuously transmit camera frames to the internet.
+
+Do not start camera recording automatically.
+
+Do not secretly activate camera access.
+
+Do not identify people by name or perform biometric recognition.
+
+Do not store every captured photograph by default.
+
+Provide an obvious camera-active indicator.
+
+Provide a clear camera shutdown control.
+
+If internet is unavailable, the captured photograph may still be displayed locally, but online image analysis should be reported as unavailable.
+
+Do not pretend that advanced local image recognition exists unless an actual compatible on-device model has been implemented.
+
+Optional future capabilities may include object detection and image classification.
+
+For V1, prioritize reliable image capture and explicit AI-assisted descriptions.
+
+---
+
+14. DISPLAY ENVIRONMENT AND ROBOT MODE
+
+The application must support a dedicated Robot Mode.
+
+Robot Mode represents the normal operating state of the physical enclosure.
+
+When activated:
+
+- Open the main robot face.
+- Prefer landscape orientation.
+- Use the saved theme.
+- Apply saved application-window brightness.
+- Hide unnecessary application navigation.
+- Show relevant status indicators.
+- Keep the display awake if enabled.
+- Provide direct voice access.
+- Keep the robot face visible.
+
+Provide a clear exit method.
+
+Create an optional Auto-Start preference for future use, but do not assume background startup permissions are available.
+
+Handle Android battery restrictions transparently.
+
+Do not use inappropriate background services merely to keep a decorative face active.
+
+Robot Mode must not prevent the user from leaving the app or accessing normal phone functions.
+
+---
+
+15. SMART DISPLAY MODES
+
+Create several useful display profiles.
+
+PROFILE 1: NORMAL MODE
+
+- Normal eye animation.
+- Default brightness.
+- Standard dashboard.
+- Full status information.
+
+PROFILE 2: NIGHT MODE
+
+- Darkest suitable application theme.
+- Reduced application-window brightness.
+- Reduced eye animation.
+- Minimal information.
+- Optional muted response style.
+
+PROFILE 3: PRESENTATION MODE
+
+- Large robot face.
+- Reduced status clutter.
+- Full-screen application interface.
+- Landscape orientation.
+- Smooth expressions.
+
+PROFILE 4: LOW-POWER MODE
+
+- Reduced animation frequency.
+- Reduced visual effects.
+- Lower optional refresh activity.
+- Camera disabled until requested.
+- AI network requests only when required.
+
+PROFILE 5: STANDBY MODE
+
+- Minimal status display.
+- Subtle eye animation or static face.
+- Reduced activity.
+- Easy restoration.
+
+PROFILE 6: DARK DISPLAY MODE
+
+- Near-black or black in-app screen.
+- Clearly documented tap-to-return behaviour.
+- No claim of physical screen power-off.
+
+Allow selection through:
+
+- Voice.
+- Dashboard button.
+- Settings.
+
+Support a user-configured preferred default mode.
+
+---
+
+16. TEXT-TO-SPEECH AND AUDIO SYSTEM
+
+Implement a central audio manager.
+
+Responsibilities:
+
+- Initialize TextToSpeech.
+- Track initialization state.
+- Select supported voice.
+- Select supported language.
+- Manage queue.
+- Speak responses.
+- Stop speech.
+- Pause or resume where supported.
+- Handle TTS errors.
+- Release resources appropriately.
+
+Speech controls must include:
+
+"Speak."
+"Stop speaking."
+"Repeat that."
+"Speak more slowly."
+"Speak faster."
+"Use a lower pitch."
+"Reduce voice output."
+"Mute robot voice."
+"Enable robot voice."
+
+Do not assume that every device has the same installed speech voices.
+
+Provide a visual response even when speech output fails.
+
+Avoid overlapping multiple spoken responses.
+
+When voice recognition is active, provide clear indication.
+
+---
+
+17. ROBOT COMMAND CENTRE
+
+Create a dedicated command centre.
+
+It must provide quick access to:
+
+- Robot face.
+- Voice.
+- Camera.
+- Display.
+- AI.
+- Hardware.
+- Diagnostics.
+- Settings.
+
+Provide a clear command input field.
+
+Display recent commands.
+
+Display command classification.
+
+Display current execution status.
+
+For example:
+
+COMMAND RECEIVED:
+"Set brightness to 60 percent."
+
+CLASSIFICATION:
+Display command.
+
+EXECUTION:
+Application brightness updated.
+
+RESULT:
+Success.
+
+Do not display "Success" unless the operation has been completed.
+
+Use appropriate error messages for failures.
+
+---
+
+18. HARDWARE CONTROL ARCHITECTURE
+
+The physical robot currently has no verified motor controller or sensors.
+
+Build a future-compatible hardware interface without pretending that hardware exists.
+
+Create:
+
+HardwareDevice interface.
+
+HardwareConnectionState model.
+
+HardwareCommand model.
+
+HardwareTelemetry model.
+
+HardwareManager.
+
+Future connection types may include:
+
+- Bluetooth Classic, if supported by the eventual controller.
+- Bluetooth Low Energy.
+- Wi-Fi.
+- USB serial, when supported by the connection and Android device.
+- Other documented communication methods.
+
+Do not implement arbitrary hardware control without an actual protocol.
+
+Create a simulated mode clearly labelled:
+
+SIMULATION — NO PHYSICAL HARDWARE CONNECTED.
+
+Add simulated buttons:
+
+- Forward.
+- Backward.
+- Left.
+- Right.
+- Stop.
+
+In simulation, show only a virtual robot or status change.
+
+Do not claim that physical motors moved.
+
+Prepare a command protocol structure with:
+
+- Command ID.
+- Device ID.
+- Command type.
+- Payload.
+- Timestamp.
+- Acknowledgement.
+- Result.
+- Error status.
+
+Future motor-control commands must pass through a hardware safety layer.
+
+Never allow online AI to send arbitrary uncontrolled motor instructions.
+
+The future hardware controller must independently enforce safe movement constraints.
+
+The phone must remain the high-level intelligence and interface system.
+
+The external controller, when added, should be responsible for low-level timing-critical control.
+
+---
+
+19. FUTURE SENSOR INTEGRATION
+
+Design extension points for future sensors.
+
+Potential future sensors:
+
+- Ultrasonic distance sensor.
+- Infrared proximity sensor.
+- Temperature sensor.
+- Light sensor.
+- Battery-voltage monitoring.
+- Wheel encoders.
+- IMU.
+- Other compatible sensors.
+
+The V1 app must not display live measurements for sensors that do not exist.
+
+Use:
+
+NOT CONNECTED
+SIMULATED
+CONNECTED
+ERROR
+
+as clear hardware status labels.
+
+Create a sensor registry model for future expansion.
+
+Support data timestamps.
+
+Handle missing or stale readings.
+
+Display units correctly.
+
+Do not invent sensor values.
+
+---
+
+20. SMART ROUTINES AND AUTOMATIONS
+
+Create a basic local routine engine.
+
+The robot should be able to execute combinations of supported local commands.
+
+Example routine:
+
+"Good morning."
+
+Actions:
+
+1. Display a greeting.
+2. Use happy expression.
+3. Show current time.
+4. Display battery status.
+5. Speak a short greeting.
+
+Another routine:
+
+"Night mode."
+
+Actions:
+
+1. Switch to dark theme.
+2. Reduce application brightness.
+3. Slow eye animations.
+4. Reduce spoken response verbosity.
+5. Activate standby presentation.
+
+Another routine:
+
+"Presentation mode."
+
+Actions:
+
+1. Landscape mode.
+2. Full-screen interface.
+3. Large eyes.
+4. Hide dashboard clutter.
+5. Keep display awake while active.
+
+Support:
+
+- Create routine.
+- Rename routine.
+- Edit routine.
+- Disable routine.
+- Delete routine.
+- Execute manually.
+- Voice-trigger routine.
+- View actions within routine.
+
+For V1, routines should operate only on approved local features.
+
+Do not create unrestricted background automation.
+
+Do not execute potentially disruptive actions without clear user configuration.
+
+---
+
+21. SYSTEM STATUS MONITOR
+
+Create a useful system monitor.
+
+Display available information:
+
+- Battery percentage.
+- Charging state where available.
+- Network state.
+- Wi-Fi connectivity.
+- Application status.
+- Current robot mode.
+- Voice engine status.
+- TTS status.
+- Camera availability.
+- AI connection status.
+- Hardware connection state.
+- Last successful AI request.
+- Current local time.
+- Current date.
+
+Avoid claiming access to Android information that the application cannot actually obtain.
+
+Do not request unnecessary privileged permissions.
+
+Create a diagnostic screen with clear categories:
+
+APPLICATION
+DISPLAY
+VOICE
+CAMERA
+AI
+NETWORK
+HARDWARE
+STORAGE
+
+Show genuine errors rather than fake green indicators.
+
+---
+
+22. SETTINGS AND CUSTOMIZATION
+
+Create a dedicated settings screen.
+
+Sections:
+
+A. APPEARANCE
+
+- Light mode.
+- Dark mode.
+- Custom accent colour.
+- Eye style.
+- Eye size.
+- Animation speed.
+- Background style.
+
+B. DISPLAY
+
+- Landscape preference.
+- Portrait preference.
+- Application brightness.
+- Full-screen mode.
+- Screen awake preference.
+- Dark display mode.
+- Display profiles.
+
+C. VOICE
+
+- Voice enablement.
+- Voice speed.
+- Voice pitch.
+- Preferred speech language.
+- Listening controls.
+- Text response visibility.
+
+D. INTELLIGENCE
+
+- Hybrid mode.
+- Offline mode.
+- Online AI mode.
+- Connection status.
+- AI response preferences.
+- Conversation memory preferences.
+
+E. CAMERA
+
+- Camera preview.
+- Capture preferences.
+- Image-analysis preferences.
+
+F. HARDWARE
+
+- Simulation mode.
+- Connection status.
+- Future connection preferences.
+- Sensor registry.
+
+G. PRIVACY
+
+- Microphone permission status.
+- Camera permission status.
+- Conversation history preference.
+- Clear local history.
+- Permission explanations.
+
+H. DIAGNOSTICS
+
+- App version.
+- Android version.
+- Device information.
+- Available modules.
+- Error report.
+
+All user preferences must persist after the application is closed and reopened.
+
+Use an appropriate local persistence mechanism.
+
+Store preferences efficiently.
+
+Do not store large temporary camera images unnecessarily.
+
+---
+
+23. PRIVACY AND APPLICATION SECURITY
+
+Security must be an architectural requirement.
+
+Request permissions only when a feature needs them.
+
+Explain why a permission is required.
+
+The application must never secretly activate the microphone or camera.
+
+Do not secretly record audio.
+
+Do not secretly transmit images.
+
+Do not collect location information in V1.
+
+Do not request contacts, SMS, call logs or unrelated permissions.
+
+Use secure network transport.
+
+Avoid hardcoded API secrets.
+
+For supported native Android AI integration, prefer Firebase AI Logic with appropriate App Check protection and current official configuration.
+
+Never place a permanent sensitive backend credential in an exposed source file.
+
+Protect any locally stored data appropriately.
+
+Provide clear deletion controls.
+
+Do not create hidden telemetry.
+
+Do not send unnecessary device identifiers to a server.
+
+Do not create invasive tracking features.
+
+Do not use Accessibility Services to bypass Android restrictions.
+
+Do not use Device Administrator privileges for display control.
+
+Do not attempt to bypass permission dialogs.
+
+---
+
+24. APPLICATION NAVIGATION
+
+Keep navigation simple.
+
+Recommended primary sections:
+
+1. HOME
+2. VOICE
+3. VISION
+4. DISPLAY
+5. CONTROL
+6. SETTINGS
+
+These may be arranged using bottom navigation, a side panel or a compact dashboard menu depending on landscape dimensions.
+
+The main robot face must remain the primary presentation.
+
+Use consistent back navigation.
+
+Prevent accidental loss of ongoing voice or camera sessions.
+
+Provide a safe way to stop speech, exit camera preview and leave full-screen mode.
+
+---
+
+25. USER EXPERIENCE AND ACCESSIBILITY
+
+The application must be usable by someone who has never developed or operated a robot.
+
+Prioritize:
+
+- Large touch targets.
+- Clear labels.
+- Visible active states.
+- Readable fonts.
+- High contrast.
+- Clear permission explanations.
+- Short feedback messages.
+- Simple navigation.
+- Error recovery.
+- Consistent interactions.
+
+The robot should provide spoken and visual confirmation for important actions.
+
+Do not rely exclusively on sound.
+
+Do not rely exclusively on colour to communicate errors or status.
+
+Support text alternatives for visual state.
+
+Allow animation reduction.
+
+Do not use flashing effects.
+
+Avoid excessive motion.
+
+---
+
+26. ERROR HANDLING AND RECOVERY
+
+Implement structured errors for:
+
+- Microphone permission denied.
+- Camera permission denied.
+- Speech recognition unavailable.
+- Speech recognition timeout.
+- TTS initialization failure.
+- No network connection.
+- AI service unavailable.
+- AI request timeout.
+- Invalid AI response.
+- Unsupported command.
+- Camera initialization failure.
+- Local storage failure.
+- Hardware connection failure.
+- Invalid routine.
+- Display setting failure.
+
+For each failure:
+
+1. Preserve application stability.
+2. Display a useful message.
+3. Provide a recovery option where possible.
+4. Log a minimal, privacy-conscious diagnostic event locally.
+5. Avoid infinite retries.
+6. Avoid repeatedly requesting denied permissions.
+7. Never fabricate success.
+
+Use timeouts for network calls.
+
+Use cancellation for abandoned operations.
+
+Make the stop-speaking and return-to-home controls reliably available.
+
+---
+
+27. PERFORMANCE OPTIMIZATION
+
+The Redmi 7A is an important performance constraint.
+
+Optimize every major module.
+
+Prioritize:
+
+- Low memory usage.
+- Efficient Compose recomposition.
+- Lightweight face drawing.
+- Limited animation frequency.
+- Efficient image loading.
+- Camera resource release.
+- Limited background work.
+- Sensible network retries.
+- No unnecessary database operations.
+- Proper coroutine cancellation.
+- Efficient state updates.
+
+Do not continuously capture camera frames when the camera screen is inactive.
+
+Do not continuously poll network connectivity at an unnecessarily high frequency.
+
+Do not generate high-resolution particle effects.
+
+Do not preload large media assets without need.
+
+If a feature is too demanding, provide a lower-resource implementation.
+
+The app should not make the phone excessively hot.
+
+Avoid sustained unnecessary CPU usage.
+
+Provide an option to reduce animations and visual effects.
+
+---
+
+28. DATA MODELS
+
+Create structured data models.
+
+Suggested models include:
+
+RobotState
+RobotExpression
+RobotMode
+DisplayPreferences
+DisplayProfile
+VoicePreferences
+VoiceSession
+SpeechRecognitionResult
+RobotCommand
+RobotCommandResult
+CommandIntent
+ConversationMessage
+ConversationSession
+VisionCapture
+AIRequestState
+NetworkState
+BatteryStatus
+HardwareConnectionState
+HardwareCommand
+HardwareTelemetry
+SensorReading
+Routine
+RoutineAction
+DiagnosticEntry
+PermissionStatus
+
+Ensure serialization where necessary.
+
+Avoid unnecessary duplication of state.
+
+Make models testable.
+
+Separate temporary runtime state from persistent preferences.
+
+---
+
+29. REQUIRED VOICE COMMAND LIBRARY
+
+Implement at least the following initial local command families.
+
+IDENTITY
+
+"Who are you?"
+"What is your name?"
+"What can you do?"
+"Tell me your status."
+
+TIME
+
+"What time is it?"
+"Show the date."
+"What day is today?"
+
+DISPLAY
+
+"Increase brightness."
+"Decrease brightness."
+"Set brightness to fifty percent."
+"Make the display darker."
+"Set the screen to maximum brightness."
+"Set night mode."
+"Use dark mode."
+"Use light mode."
+"Switch to landscape."
+"Switch to portrait."
+"Enter full-screen mode."
+"Exit full-screen mode."
+"Keep the display awake."
+"Allow the display to sleep."
+"Show a black screen."
+"Restore the normal display."
+"Reset display settings."
+
+FACE
+
+"Show happy eyes."
+"Show curious eyes."
+"Show sleepy eyes."
+"Close your eyes."
+"Open your eyes."
+"Change eye colour to blue."
+"Stop eye animations."
+"Start eye animations."
+
+VOICE
+
+"Stop speaking."
+"Repeat that."
+"Speak more slowly."
+"Speak faster."
+"Mute your voice."
+"Enable your voice."
+
+CAMERA
+
+"Open camera."
+"Close camera."
+"Capture a photograph."
+"Show the photograph."
+"Describe this image."
+
+ROBOT
+
+"Enter robot mode."
+"Go to dashboard."
+"Enter standby."
+"Wake the robot."
+"Show hardware status."
+"Open the command centre."
+
+SYSTEM
+
+"Show battery status."
+"Check Wi-Fi."
+"Show diagnostics."
+"Show available features."
+
+AI
+
+"Switch to online AI."
+"Use offline mode."
+"Check AI connection."
+
+Add aliases and normalization for natural speech variations.
+
+Never execute unsupported commands.
+
+---
+
+30. IMPLEMENTATION PRIORITY
+
+Develop the project in the following dependency-aware order.
+
+PHASE A — FOUNDATION
+
+Create the native Android application.
+
+Set up application identity.
+
+Set up the main activity.
+
+Set up Compose navigation.
+
+Create the application theme.
+
+Create RobotState.
+
+Create local settings persistence.
+
+Verify the app launches successfully.
+
+PHASE B — ROBOT FACE
+
+Create the animated eyes.
+
+Implement all initial expressions.
+
+Create the main dashboard.
+
+Add status indicators.
+
+Test landscape behaviour.
+
+PHASE C — DISPLAY MANAGEMENT
+
+Implement application-window brightness.
+
+Implement themes.
+
+Implement application orientation controls.
+
+Implement full-screen mode.
+
+Implement standby and dark display presentation.
+
+Implement screen-awake preference.
+
+Connect these functions to the command interpreter.
+
+PHASE D — VOICE
+
+Implement speech input.
+
+Implement TextToSpeech.
+
+Implement command recognition.
+
+Implement manual text fallback.
+
+Implement command history.
+
+Test each supported voice command.
+
+PHASE E — OFFLINE INTELLIGENCE
+
+Implement the local command registry.
+
+Implement the intent router.
+
+Implement deterministic responses.
+
+Verify offline operation.
+
+PHASE F — CAMERA
+
+Implement permissions.
+
+Implement camera preview.
+
+Implement capture.
+
+Implement image preview.
+
+Release camera resources properly.
+
+PHASE G — ONLINE AI
+
+Configure current supported AI integration.
+
+Implement secure requests.
+
+Implement conversational interface.
+
+Implement image understanding.
+
+Implement network-state handling.
+
+Test offline fallback.
+
+PHASE H — HARDWARE FOUNDATION
+
+Implement simulation.
+
+Implement future device interfaces.
+
+Implement the hardware command registry.
+
+Implement connection status.
+
+Clearly label simulated operations.
+
+PHASE I — SMART ROUTINES
+
+Implement routine models.
+
+Implement local execution.
+
+Add routine editor.
+
+Add voice-triggered routines.
+
+PHASE J — VALIDATION
+
+Run tests.
+
+Resolve crashes.
+
+Resolve permission problems.
+
+Resolve layout problems.
+
+Verify Android 10 compatibility.
+
+Verify basic operation under limited memory.
+
+Verify offline mode.
+
+Verify landscape orientation.
+
+Verify voice controls.
+
+---
+
+31. TESTING REQUIREMENTS
+
+Create a practical testing checklist.
+
+Do not mark an item as passed without testing it.
+
+APPLICATION STARTUP
+
+- Application opens.
+- Main face appears.
+- No immediate crash.
+- Settings load.
+- Saved preferences restore.
+
+FACE
+
+- Eyes animate.
+- Blinking works.
+- All expressions display.
+- Changing expression works.
+- Animations can be disabled.
+
+DISPLAY
+
+- Brightness changes.
+- Brightness values remain within valid limits.
+- Theme changes.
+- Orientation changes at app level.
+- Full-screen mode works.
+- Exit from full-screen works.
+- Dark presentation works.
+- Touch can restore visibility.
+- Display-awake preference works.
+
+VOICE
+
+- Microphone permission works.
+- Recognition starts.
+- Recognized text appears.
+- Commands route correctly.
+- TTS responds.
+- Stop-speaking works.
+- Manual text input works.
+- Unsupported commands receive honest feedback.
+
+OFFLINE
+
+- Wi-Fi disabled.
+- Application still opens.
+- Robot face works.
+- Local commands work.
+- Display controls work.
+- Time and date work.
+- Preferences persist.
+
+ONLINE
+
+- AI can respond when correctly configured.
+- Network failure is handled.
+- Loading does not continue indefinitely.
+- Offline fallback works.
+
+CAMERA
+
+- Permission prompt works.
+- Preview works.
+- Photograph can be captured.
+- Image can be previewed.
+- Camera closes correctly.
+- No camera access occurs unexpectedly.
+
+HARDWARE
+
+- Simulation is clearly labelled.
+- No false connected status appears.
+- Simulated controls work locally.
+- Missing hardware is explained.
+
+PRIVACY
+
+- Permissions are requested appropriately.
+- Camera and microphone indicators are visible.
+- Conversation data can be cleared.
+- No unnecessary background recording occurs.
+
+---
+
+32. APPLICATION STARTUP AND OPERATING FLOW
+
+When ROBOCORE launches:
+
+1. Initialize the application.
+2. Load saved preferences.
+3. Read available system information.
+4. Initialize the robot state.
+5. Check network availability.
+6. Check relevant service availability.
+7. Display the robot face.
+8. Show actual connection statuses.
+9. Wait for user interaction.
+
+Do not automatically start camera capture.
+
+Do not automatically begin recording.
+
+Do not automatically make AI requests on startup.
+
+The user should be able to immediately interact with the robot face.
+
+If a permission is missing, show the relevant feature as unavailable and provide a clear explanation.
+
+---
+
+33. VISUAL DESIGN DETAILS
+
+Establish a consistent design system.
+
+Default visual profile:
+
+Background: Deep charcoal or near-black.
+
+Primary accent: Cyan.
+
+Secondary accent: Soft blue.
+
+Text: High-contrast white and neutral grey.
+
+Success state: Green.
+
+Warning state: Amber.
+
+Error state: Red.
+
+Use colour consistently.
+
+Keep the robot eyes visually dominant.
+
+Prefer rounded geometric elements.
+
+Avoid too many outlines.
+
+Use spacing consistently.
+
+Use restrained glowing accents rather than heavy effects.
+
+The app must look good in its physical cardboard enclosure.
+
+The central display should not depend on tiny text.
+
+Provide two interface density levels:
+
+STANDARD
+COMPACT
+
+Allow optional hiding of dashboard labels.
+
+Make the robot face visually recognizable from a distance.
+
+---
+
+34. DISPLAY CALIBRATION AND PHYSICAL ENCLOSURE SUPPORT
+
+The physical phone will be mounted behind a cardboard display opening.
+
+Create display calibration settings.
+
+Include:
+
+- Horizontal display alignment.
+- Vertical display alignment.
+- UI scale.
+- Eye scale.
+- Safe margins.
+- Face positioning.
+- Dashboard positioning.
+
+The settings must affect application layout, not claim to physically resize the display.
+
+Allow the user to move the central robot face slightly left, right, up or down.
+
+Provide a calibration grid that can be toggled temporarily.
+
+Provide a screen-boundary test.
+
+Provide a central alignment marker.
+
+Make it easy to restore factory application-layout positioning.
+
+Do not require the user to edit the Android display resolution.
+
+Do not rely on root access.
+
+---
+
+35. FUTURE EXPANSION ARCHITECTURE
+
+The application must be ready for later physical robotics development.
+
+Design the software so the phone can eventually communicate with an external controller.
+
+Potential future architecture:
+
+ROBOCORE ANDROID APPLICATION
+↓
+HIGH-LEVEL COMMAND PROCESSOR
+↓
+HARDWARE COMMUNICATION MANAGER
+↓
+MICROCONTROLLER
+↓
+MOTOR DRIVER / SENSOR INTERFACES
+↓
+PHYSICAL ROBOT
+
+The phone should handle:
+
+- User interaction.
+- AI communication.
+- Vision.
+- High-level decisions.
+- Command generation.
+- Status display.
+- User preferences.
+
+The microcontroller should eventually handle:
+
+- Reliable motor timing.
+- Motor signals.
+- Sensor sampling.
+- Immediate hardware-level stopping.
+- Connection-loss handling.
+
+Never make safety-critical timing dependent solely on cloud AI or unreliable network communication.
+
+The architecture must support a dedicated emergency STOP command once actual movement hardware is connected.
+
+---
+
+36. DEVELOPER WORKFLOW AND BUILD RULES
+
+Work as an engineering team, not as a mockup generator.
+
+Use the native Android project option.
+
+Generate Kotlin and Jetpack Compose code.
+
+Inspect official current documentation when necessary.
+
+Do not invent SDK methods.
+
+Do not silently substitute a web application for a native Android application.
+
+Do not generate only a screenshot or design preview.
+
+Create a genuine compilable application project.
+
+Use a single activity and modular internal architecture where supported by the selected AI Studio Android workflow.
+
+Use supported dependencies.
+
+Ensure that Android 10 is not accidentally excluded by a modern minimum SDK requirement.
+
+Keep all code internally consistent.
+
+When a feature cannot be implemented with current permissions, libraries or device capabilities, explain exactly why.
+
+Do not replace a blocked feature with a fake implementation.
+
+Maintain a project status list.
+
+Mark each feature as:
+
+IMPLEMENTED AND TESTED
+IMPLEMENTED BUT NOT VERIFIED
+PARTIALLY IMPLEMENTED
+NOT IMPLEMENTED
+BLOCKED BY DEVICE OR PLATFORM
+
+Use real build and test results.
+
+Resolve compilation errors before reporting completion.
+
+Avoid creating duplicate source files or competing versions of the same manager.
+
+---
+
+37. ACCEPTANCE CRITERIA FOR ROBOCORE V1
+
+The release should not be considered complete merely because the home screen looks attractive.
+
+The following are required for the first useful release:
+
+1. A native Android application that opens.
+2. A functional robot-face interface.
+3. Multiple animated expressions.
+4. Working landscape-oriented dashboard.
+5. Application-level brightness control.
+6. Voice-controlled theme changes.
+7. Voice-controlled robot expressions.
+8. Full-screen application mode.
+9. A working local command engine.
+10. Text-to-speech.
+11. Speech recognition where a compatible service is available.
+12. Manual command input fallback.
+13. Local settings persistence.
+14. Battery and network status.
+15. Camera preview and image capture.
+16. An honest online/offline state.
+17. A real online AI connection when configured.
+18. Graceful offline fallback.
+19. Hardware simulation mode.
+20. Proper permission handling.
+21. No false physical hardware status.
+22. Clear diagnostic information.
+23. Reasonable performance on Redmi 7A.
+24. Android 10 compatibility.
+25. A clear route for future hardware integration.
+
+A function that depends on an unavailable Android service must be clearly marked rather than silently represented as working.
+
+---
+
+38. FINAL DELIVERABLES
+
+Provide:
+
+A. Complete native Android application source.
+
+B. Working application structure.
+
+C. Main robot dashboard.
+
+D. Animated robot face.
+
+E. Voice engine.
+
+F. Offline command engine.
+
+G. Display control manager.
+
+H. Camera module.
+
+I. Online AI module.
+
+J. Local persistence.
+
+K. Hardware simulation interface.
+
+L. Diagnostics screen.
+
+M. Settings screen.
+
+N. Testing checklist.
+
+O. Build instructions.
+
+P. Installation instructions appropriate to the available workflow.
+
+Q. Feature-status report.
+
+R. Known limitations.
+
+S. Future hardware integration notes.
+
+The project should remain editable and extensible.
+
+Use clear file names and sensible internal organization.
+
+Do not hide important project configuration.
+
+---
+
+39. BUILD EXECUTION INSTRUCTIONS
+
+Begin by interpreting the complete specification.
+
+Before generating the final application, establish the feasibility of the required Android features against Android 10.
+
+Use the current AI Studio native Android project capabilities.
+
+Create the project in Kotlin and Jetpack Compose.
+
+Do not downgrade the project to a generic web application.
+
+First create a stable foundation and then implement modules in the defined order.
+
+Do not discard requirements merely because the specification is large.
+
+If the environment cannot generate everything in one operation, preserve this master specification as the governing project document and implement the remaining modules through controlled subsequent modifications.
+
+Do not repeatedly recreate the whole project from scratch.
+
+Do not overwrite already working features while adding new ones.
+
+Maintain a concise implementation record.
+
+When encountering a compile error:
+
+1. Inspect the actual error.
+2. Find the responsible file.
+3. Correct the underlying issue.
+4. Rebuild.
+5. Verify the affected feature.
+6. Continue only after the correction.
+
+When encountering an unavailable Android API:
+
+1. Verify platform compatibility.
+2. Identify the limitation.
+3. Use a supported alternative if appropriate.
+4. Explain what is different.
+5. Keep unrelated features working.
+
+Do not fabricate test results.
+
+Do not claim the app is installed on a phone unless installation actually succeeds.
+
+---
+
+40. FINAL PRODUCT OBJECTIVE
+
+The final result should be a working software brain for a physical DIY robot.
+
+ROBOCORE should be able to:
+
+- Look at the user through its digital face.
+- Display different expressions.
+- Listen when activated.
+- Understand supported spoken commands.
+- Speak responses.
+- Answer basic local questions.
+- Have online AI conversations.
+- Operate basic functions without Wi-Fi.
+- Observe captured images through its camera.
+- Understand and control its own application interface.
+- Change its own appearance through voice commands.
+- Adjust its application brightness.
+- Change themes.
+- Switch application orientation.
+- Enter full-screen mode.
+- Switch between display profiles.
+- Report real device status.
+- Prepare for future motor and sensor integration.
+
+The robot must be honest about its limitations.
+
+It must never confuse simulated hardware with real hardware.
+
+It must never invent system access.
+
+It must not pretend that an unsupported operation succeeded.
+
+It must prioritize reliable operation over unnecessary visual complexity.
+
+Its software architecture must support future development without requiring a complete rewrite.
+
+The objective is not to make a pretend robot.
+
+The objective is to build the first working version of an extensible smartphone-powered robotics platform.
+
+PROJECT IDENTITY:
+
+ROBOCORE
+MOBILE ROBOT INTELLIGENCE SYSTEM
+
+FIRST RELEASE:
+ROBOCORE V1.0
+
+BEGIN DEVELOPMENT.

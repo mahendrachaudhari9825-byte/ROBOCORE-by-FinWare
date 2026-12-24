@@ -1,0 +1,307 @@
+ROBOCORE V1+ — EMBODIED INTELLIGENCE EXTENSION
+
+PROJECT OBJECTIVE
+
+Extend ROBOCORE into a future-compatible embodied intelligence platform.
+
+The system must evolve beyond conversational AI and basic smartphone controls.
+
+It should eventually perceive its surroundings, interpret natural-language instructions, understand spatial relationships, predict possible outcomes, plan tasks, monitor execution and evaluate results.
+
+This extension introduces the following architecture:
+
+1. Vision-Language-Action interface.
+2. Compositional task reasoning.
+3. World-model interface.
+4. Continuous task-progress monitoring.
+5. Sensor fusion.
+6. Motion-planning interface.
+7. Navigation and mapping interface.
+8. Simulation environment.
+9. Safety supervisor.
+10. Remote monitoring.
+11. Multi-robot coordination interface.
+12. Future skill-learning architecture.
+
+MODULE A — VISION-LANGUAGE-ACTION INTERFACE
+
+Create a VLA-compatible architecture.
+
+The system must accept:
+
+- Natural-language instructions.
+- Camera images.
+- Available sensor information.
+- Current robot state.
+- Task context.
+
+It must produce structured action proposals rather than arbitrary hardware instructions.
+
+Each proposal should contain:
+
+- Task identifier.
+- Current observation.
+- Interpreted objective.
+- Proposed action category.
+- Required capabilities.
+- Expected outcome.
+- Preconditions.
+- Confidence.
+- Safety-validation requirement.
+
+For V1, implement perception and structured action proposals.
+
+Do not pretend to have a trained VLA motor-control model.
+
+Keep the architecture open to future foundation-model integration.
+
+MODULE B — COMPOSITIONAL TASK REASONING
+
+Create a task-composition engine.
+
+It should represent tasks as reusable capabilities and subgoals.
+
+Example:
+
+Instruction: Find a red object.
+
+Possible subgoals:
+
+- Observe the environment.
+- Identify candidate objects.
+- Classify object colour.
+- Estimate object position.
+- Report the result.
+
+The system should be capable of combining available software capabilities into a new task workflow.
+
+Do not claim that it can autonomously learn every unseen physical task.
+
+Track which capabilities are implemented, simulated or unavailable.
+
+MODULE C — WORLD MODEL INTERFACE
+
+Create an architecture for predicting possible future states.
+
+The model should eventually receive:
+
+- Current observation.
+- Current robot state.
+- Proposed action.
+- Relevant environment information.
+
+It should produce:
+
+- Predicted state.
+- Expected outcome.
+- Potential uncertainty.
+- Possible obstacle or interaction concerns.
+- Alternative proposed outcomes.
+
+For V1, create a simplified prediction and simulation interface.
+
+Do not fabricate physical predictions or represent an unvalidated prediction as guaranteed.
+
+Keep predicted states separate from real sensor observations.
+
+MODULE D — TASK PROGRESS INTELLIGENCE
+
+Create a task-progress monitor.
+
+It should track:
+
+- Task started.
+- Current subgoal.
+- Completed subgoals.
+- Remaining subgoals.
+- Current observation.
+- Estimated completion.
+- Uncertainty.
+- Task completion evidence.
+- Failure or interruption.
+
+Provide a visual task-progress dashboard.
+
+Use states:
+NOT STARTED
+IN PROGRESS
+WAITING
+REQUIRES REVIEW
+COMPLETED
+FAILED
+CANCELLED
+
+Allow an AI service to analyze explicitly supplied images or supported video inputs.
+
+Do not continuously upload camera footage.
+
+Do not mark a task completed without sufficient evidence.
+
+MODULE E — SENSOR FUSION
+
+Create an extensible sensor-fusion architecture.
+
+Future inputs may include:
+
+- Camera.
+- Distance sensor.
+- Temperature sensor.
+- IMU.
+- Touch sensor.
+- Force sensor.
+- Wheel encoder.
+- Other compatible devices.
+
+Every reading must include:
+
+- Sensor identity.
+- Reading.
+- Unit.
+- Timestamp.
+- Validity.
+- Connection status.
+
+Handle missing, delayed, invalid and conflicting readings.
+
+Do not invent readings for disconnected sensors.
+
+MODULE F — NAVIGATION AND MAPPING
+
+Prepare a future navigation architecture.
+
+Support extension points for:
+
+- Mapping.
+- Localization.
+- SLAM.
+- Obstacle representation.
+- Navigation goals.
+- Route planning.
+- Navigation status.
+
+For V1, use a virtual map and simulated navigation state.
+
+Do not claim physical SLAM or real navigation without suitable sensors and actual localization implementation.
+
+MODULE G — MOTION-PLANNING INTERFACE
+
+Create a future-compatible motion-planning interface.
+
+Represent movement requests at a high level.
+
+Separate:
+
+- Task planning.
+- Navigation planning.
+- Motion planning.
+- Low-level controller execution.
+
+Require a separate validated controller before physical execution.
+
+Do not allow a language model to directly generate unrestricted motor signals.
+
+MODULE H — SIMULATION
+
+Create a simple virtual robotics environment interface.
+
+It should support:
+
+- Virtual robot representation.
+- Virtual environment.
+- Simulated objects.
+- Simulated obstacles.
+- Proposed action visualization.
+- Task-progress visualization.
+- Simulation result reporting.
+
+Clearly distinguish simulation from reality.
+
+Do not require a heavy 3D simulator to run on the Redmi 7A.
+
+Prefer lightweight visualization on the phone and allow future external simulation integration.
+
+MODULE I — SAFETY SUPERVISOR
+
+Create a separate deterministic safety layer.
+
+It must:
+
+- Validate action requests.
+- Reject unsupported commands.
+- Check hardware availability.
+- Check authorization.
+- Enforce configured limits.
+- Handle connection loss.
+- Support a future emergency stop.
+- Record relevant errors.
+- Require confirmation for consequential operations.
+
+AI reasoning must never override the safety supervisor.
+
+A physical controller must independently enforce hardware-level safety constraints.
+
+MODULE J — REMOTE MONITORING
+
+Create a future-compatible monitoring architecture.
+
+Display:
+
+- Robot status.
+- Active task.
+- Current mode.
+- Connection state.
+- Sensor status.
+- Errors.
+- Last successful communication.
+- Task history.
+
+Do not expose sensitive credentials.
+
+Do not provide unrestricted remote physical control.
+
+MODULE K — MULTI-ROBOT ARCHITECTURE
+
+Create a future extension interface for multiple robots.
+
+Represent:
+
+- Robot identity.
+- Robot capabilities.
+- Robot status.
+- Assigned tasks.
+- Task ownership.
+- Communication status.
+- Completion status.
+
+Support future task delegation and status sharing.
+
+For V1, create a simulated multi-robot dashboard only.
+
+MODULE L — LEARNING AND SKILL MANAGEMENT
+
+Create a skill registry.
+
+Each skill must define:
+
+- Skill name.
+- Description.
+- Requirements.
+- Input parameters.
+- Output.
+- Current implementation status.
+- Safety requirements.
+- Test status.
+
+Support future demonstrations and skill updates through a controlled process.
+
+Do not automatically rewrite or execute application code based on AI-generated suggestions.
+
+FINAL REQUIREMENT
+
+Implement lightweight, genuinely functional V1 components wherever possible.
+
+Create clean interfaces for capabilities that require future hardware, specialized models or external computing.
+
+Every component must report its true implementation status.
+
+The objective is to make ROBOCORE extensible toward embodied intelligence without pretending that the Redmi 7A already possesses the capabilities of a fully developed autonomous robot.
