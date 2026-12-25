@@ -20,6 +20,11 @@ android {
     versionName = "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+    ndk {
+      // Include 32-bit ARM (Redmi 7A) alongside 64-bit ARM and x86_64 emulator support
+      abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64")
+    }
   }
 
   // Do not remove or modify these signingConfigs. They are necessary for building, installing,

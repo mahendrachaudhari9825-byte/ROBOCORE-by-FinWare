@@ -172,7 +172,11 @@ fun DashboardHostScreen(
             )
         } else {
             BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-                val orbDp = (minOf(maxWidth, maxHeight) * 0.62f).coerceIn(196.dp, 340.dp)
+                val orbDp = if (maxHeight < 420.dp) {
+                    (maxHeight * 0.44f).coerceIn(124.dp, 184.dp)
+                } else {
+                    (minOf(maxWidth, maxHeight) * 0.62f).coerceIn(196.dp, 340.dp)
+                }
 
                 // Top: single ultra-minimal translucent glass status pill
                 GlassPillCard(

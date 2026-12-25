@@ -1,5 +1,6 @@
 package com.example.handsfree
 
+import android.os.Build
 import android.text.InputType
 import android.view.accessibility.AccessibilityNodeInfo
 
@@ -38,7 +39,9 @@ object ScreenPrivacyGuard {
         val combined = buildString {
             append(node.viewIdResourceName ?: "")
             append(' ')
-            append(node.hintText ?: "")
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                append(node.hintText ?: "")
+            }
             append(' ')
             append(node.contentDescription ?: "")
             append(' ')

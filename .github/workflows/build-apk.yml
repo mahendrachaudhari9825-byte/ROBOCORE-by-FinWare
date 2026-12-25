@@ -73,6 +73,37 @@ jobs:
           chmod +x gradlew
           ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
+      - name: Verify Debug APK (ABIs, minSdk & signature)
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          echo "APK size:"
+          ls -lh "$APK"
+
+          echo "Packaged native ABIs:"
+          ABIS="$(unzip -l "$APK" | awk '/ lib\/[^/]+\// { sub(/^.*lib\//, "", $4); sub(/\/.*$/, "", $4); print $4 }' | sort -u)"
+          echo "$ABIS"
+          if [ -n "$ABIS" ]; then
+            echo "$ABIS" | grep -qx "armeabi-v7a" || { echo "ERROR: Missing 32-bit armeabi-v7a native libs!"; exit 1; }
+            echo "$ABIS" | grep -qx "arm64-v8a" || { echo "ERROR: Missing 64-bit arm64-v8a native libs!"; exit 1; }
+          fi
+
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BUILD_TOOLS_DIR="$(ls -1d "$SDK_DIR/build-tools/"* 2>/dev/null | sort -V | tail -n 1 || true)"
+
+          if [ -n "$BUILD_TOOLS_DIR" ] && [ -x "$BUILD_TOOLS_DIR/aapt2" ]; then
+            echo "Checking minSdkVersion via aapt2:"
+            "$BUILD_TOOLS_DIR/aapt2" dump badging "$APK" | grep -E '^(package:|minSdkVersion:|sdkVersion:|targetSdkVersion:|native-code:)' || true
+          fi
+
+          if [ -n "$BUILD_TOOLS_DIR" ] && [ -x "$BUILD_TOOLS_DIR/apksigner" ]; then
+            echo "Verifying APK signature via apksigner:"
+            "$BUILD_TOOLS_DIR/apksigner" verify --verbose --print-certs "$APK"
+          else
+            echo "apksigner not found; checking APK zip integrity"
+            unzip -tq "$APK"
+          fi
+
       - name: Upload ROBOCORE APK artifact
         uses: actions/upload-artifact@v4
         with:

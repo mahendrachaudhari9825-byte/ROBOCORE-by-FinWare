@@ -477,6 +477,7 @@ private fun FluidPlasmaFallbackOrbCanvas(
     modifier: Modifier = Modifier
 ) {
     val clipPath = remember { Path() }
+    val wavePath = remember { Path() }
 
     Canvas(modifier = modifier) {
         val t = timeState()
@@ -597,7 +598,7 @@ private fun FluidPlasmaFallbackOrbCanvas(
             // Subtle silk caustic waves crossing inside the sphere
             val waveCount = 3
             for (wIdx in 0 until waveCount) {
-                val wPath = Path()
+                wavePath.reset()
                 val amp = orbR * (0.11f + audio * 0.09f + wIdx * 0.03f)
                 val freq = 2.6f + wIdx * 0.9f
                 val wPhase = t * (1.25f + wIdx * 0.35f) + wIdx * 1.8f + phase
@@ -607,7 +608,7 @@ private fun FluidPlasmaFallbackOrbCanvas(
                     val x = cx - orbR + u * orbR * 2f
                     val env = sin(u * PI.toFloat())
                     val y = cy + sin(u * freq * PI.toFloat() + wPhase) * amp * env
-                    if (s == 0) wPath.moveTo(x, y) else wPath.lineTo(x, y)
+                    if (s == 0) wavePath.moveTo(x, y) else wavePath.lineTo(x, y)
                 }
                 val waveCol = when (wIdx) {
                     0 -> Color.White.copy(alpha = (0.18f + audio * 0.24f).coerceIn(0f, 0.48f))
@@ -615,7 +616,7 @@ private fun FluidPlasmaFallbackOrbCanvas(
                     else -> OrbYellow.copy(alpha = 0.20f)
                 }
                 drawPath(
-                    path = wPath,
+                    path = wavePath,
                     color = waveCol,
                     style = Stroke(width = (1.6.dp.toPx() + audio * 2.dp.toPx()), cap = StrokeCap.Round),
                     blendMode = BlendMode.Screen

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+        Android 9 (API 28) and Android 10 (API 29), including Redmi 7A, block cleartext
+        HTTP by default. Smart TV discovery and control (DIAL :8008, UPnP/SOAP, SSDP
+        descriptions) operate over plain HTTP on the local Wi-Fi network.
+    -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

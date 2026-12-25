@@ -103,23 +103,32 @@ class CameraVisionManager(private val context: Context) {
                     try {
                         val rawBitmap = image.toBitmap()
                         val rotation = image.imageInfo.rotationDegrees
-                        val rotated = if (rotation != 0) {
-                            val matrix = Matrix().apply { postRotate(rotation.toFloat()) }
-                            Bitmap.createBitmap(rawBitmap, 0, 0, rawBitmap.width, rawBitmap.height, matrix, true)
-                        } else {
-                            rawBitmap
+                        val preScaled = downscale(rawBitmap, 1280)
+                        if (preScaled !== rawBitmap && !rawBitmap.isRecycled) {
+                            rawBitmap.recycle()
                         }
-                        val downscaled = downscale(rotated, 1280)
-                        _capturedBitmap.value = downscaled
+                        val finalBitmap = if (rotation != 0) {
+                            val matrix = Matrix().apply { postRotate(rotation.toFloat()) }
+                            val rotated = Bitmap.createBitmap(
+                                preScaled, 0, 0, preScaled.width, preScaled.height, matrix, true
+                            )
+                            if (rotated !== preScaled && !preScaled.isRecycled) {
+                                preScaled.recycle()
+                            }
+                            rotated
+                        } else {
+                            preScaled
+                        }
+                        _capturedBitmap.value = finalBitmap
                         _lastCaptureInfo.value = VisionCapture(
                             id = UUID.randomUUID().toString().take(8),
-                            width = downscaled.width,
-                            height = downscaled.height,
+                            width = finalBitmap.width,
+                            height = finalBitmap.height,
                             timestampMs = System.currentTimeMillis(),
                             lensFacingLabel = if (_useFrontCamera.value) "Front Camera" else "Rear Camera"
                         )
                         _cameraState.value = CameraState.CAPTURED
-                        onCaptured(downscaled)
+                        onCaptured(finalBitmap)
                     } catch (e: Exception) {
                         Log.e(TAG, "Failed converting captured image", e)
                         onError(RobocoreError.CameraInitFailure(e.localizedMessage ?: "Image decode failed"))

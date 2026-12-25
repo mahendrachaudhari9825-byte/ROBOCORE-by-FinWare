@@ -147,7 +147,11 @@ class RobocoreAccessibilityService : AccessibilityService() {
         val primary = node.text?.toString()?.trim()
             ?.takeIf { it.isNotEmpty() }
             ?: node.contentDescription?.toString()?.trim()?.takeIf { it.isNotEmpty() }
-            ?: node.hintText?.toString()?.trim()?.takeIf { it.isNotEmpty() }
+            ?: if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                node.hintText?.toString()?.trim()?.takeIf { it.isNotEmpty() }
+            } else {
+                null
+            }
         if (!primary.isNullOrBlank()) return primary
 
         for (i in 0 until node.childCount.coerceAtMost(6)) {
